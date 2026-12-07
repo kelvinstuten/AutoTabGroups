@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-Copy-paste texts for the Chrome Web Store Developer Dashboard. Images are in `store/`.
+Copy-paste texts for the Developer Dashboard. Upload `dist/AutoTabGroups-<version>.zip` (the extension files only: manifest.json, background.js, rules.js, options.html, options.js, icons/).
 
 ## Store listing
 
@@ -37,10 +37,10 @@ Works in Chrome, Brave, Edge and other Chromium-based browsers.
 ```
 
 **Graphics:**
-- Store icon: `icons/icon128.png`
-- Screenshots: `store/screenshot-hero.png`, `store/screenshot-settings-light.png`, `store/screenshot-settings-dark.png`
-- Small promo tile: `store/promo-small.png`
-- Marquee promo tile: `store/promo-marquee.png`
+- Store icon: `icons/icon-128.png`
+- Screenshots: `store/screenshot-1-groups.png`, `store/screenshot-2-settings.png`, `store/screenshot-3-dark.png`
+- Small promo tile: `store/promo-small-440x280.png`
+- Marquee promo tile: `store/promo-marquee-1400x560.png`
 
 ## Privacy practices
 
@@ -73,6 +73,16 @@ Stores the user's group settings (names, colors and domains) with chrome.storage
 **Data usage:** tick none of the data types. Tick all three certifications (no selling, no unrelated use, no creditworthiness use).
 
 **Privacy policy URL:** https://github.com/kelvinstuten/AutoTabGroups/blob/main/PRIVACY.md
+
+## Test instructions (optional)
+
+```
+No account or login needed.
+1. Click the Auto Tab Groups icon. The settings page opens in a tab.
+2. Press + New group, name it Test, pick a color and add the domain example.com. Press Save.
+3. Open https://example.com in a new tab. It moves into a tab group named Test.
+4. Open https://www.example.com as well; it joins the same group (subdomains match).
+```
 
 ## Distribution
 

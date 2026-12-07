@@ -1,11 +1,25 @@
-# Privacy Policy
+# Auto Tab Groups privacy policy
 
-_Last updated: December 7, 2026_
+Auto Tab Groups doesn't collect, sell or share any data. It has no server and no account.
 
-Auto Tab Groups does not collect, store, sell or share any personal data.
+## What is stored, and where
 
-- **Tab URLs** are read only to match them against your own domain rules. This happens locally in your browser; URLs are never stored or sent anywhere.
-- **Your settings** (group names, colors and domains) are saved with the browser's built-in storage (`chrome.storage.sync`). If browser sync is on, your browser syncs them across your own devices. The developer has no access to them.
-- **No analytics, tracking, ads or remote servers** are used. The extension makes no network requests.
+- Your groups (their names, colors and domains) are stored in your own browser, with the browser's extension storage.
+- Removing the extension deletes this data.
 
-Questions? Open an issue at https://github.com/kelvinstuten/AutoTabGroups/issues.
+## What the extension reads
+
+- It reads the address of your tabs only to see whether it matches one of your domains, and then moves the tab into that group. Addresses are compared locally and are never stored or sent anywhere.
+- It doesn't read the content of any page, and it doesn't keep your browsing history.
+
+## Sync
+
+Your groups are stored with your browser's own extension sync (for example your Google account in Chrome), so your own browsers can share them when browser sync is on. The developer has no access to this data.
+
+## Third parties
+
+Auto Tab Groups sends nothing to the developer or any other party. It makes no network requests.
+
+## Contact
+
+Questions: open an issue at https://github.com/kelvinstuten/AutoTabGroups/issues
