@@ -1,7 +1,18 @@
+<img src="icons/icon128.png" width="64" alt="">
+
 # Auto Tab Groups
 
 Brave/Chrome extension that automatically moves tabs into a tab group based on their domain.
 It starts with no groups: add your own on the settings page.
+
+![Tabs sorted into Work, Social and News groups](store/screenshot-hero.png)
+
+<table>
+  <tr>
+    <td><img src="store/screenshot-settings-light.png" alt="Settings page, light mode"></td>
+    <td><img src="store/screenshot-settings-dark.png" alt="Settings page, dark mode"></td>
+  </tr>
+</table>
 
 ## Install
 
