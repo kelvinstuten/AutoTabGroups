@@ -44,15 +44,17 @@ rules.js        shared logic: reading the groups from storage, cleaning up domai
 options.html    the settings page (markup and styles)
 options.js      draws the groups, reads them back and saves them
 icons/          toolbar and store icons, 16–128 px
-store/          Chrome Web Store graphics (not in the zip); HTML sources and how to re-render in store/README.md
+store/          Chrome Web Store graphics (not in the zip); the *.html files are the sources of the promo images
 ```
 
 How it fits together: the settings page only writes the groups to storage. The background worker listens to `chrome.storage.onChanged` and regroups every open tab, and to `chrome.tabs.onUpdated` for each new page. Grouping runs one tab at a time, so two tabs loading together never create the same group twice.
 
 ## Build the store zip
 
+Built from the last commit into `dist/` (ignored by git), named after the version in `manifest.json`:
+
 ```bash
-rm -f AutoTabGroups.zip && zip -qrX AutoTabGroups.zip manifest.json background.js rules.js options.html options.js icons -x '*.DS_Store'
+mkdir -p dist && git archive --format=zip -o "dist/AutoTabGroups-$(node -p 'require("./manifest.json").version').zip" HEAD manifest.json background.js rules.js options.html options.js icons
 ```
 
-Raise `version` in `manifest.json` before uploading an update. After changing the code locally, click the reload icon for the extension in `brave://extensions`.
+Raise `version` in `manifest.json` and commit before building an update. After changing the code locally, click the reload icon for the extension in `brave://extensions`.
