@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auto Tab Groups</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f5f7; --card: #fff; --text: #1f2328; --muted: #6b7280;
+    --border: #e3e5e8; --field: #f8f9fa; --primary: #fb542b; --radius: 12px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #16171b; --card: #1f2126; --text: #e8e9ec; --muted: #9aa0aa; --border: #2e3138; --field: #26292f; }
+  }
+
+  /* Brave/Chrome tab group colors: used for swatches and card accent */
+  [value=grey],   [data-color=grey]   { --c: #8a9099; }
+  [value=blue],   [data-color=blue]   { --c: #3b82f6; }
+  [value=red],    [data-color=red]    { --c: #ef4444; }
+  [value=yellow], [data-color=yellow] { --c: #f5b400; }
+  [value=green],  [data-color=green]  { --c: #22a35a; }
+  [value=pink],   [data-color=pink]   { --c: #ec4899; }
+  [value=purple], [data-color=purple] { --c: #a855f7; }
+  [value=cyan],   [data-color=cyan]   { --c: #06b6d4; }
+  [value=orange], [data-color=orange] { --c: #fb923c; }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 system-ui, -apple-system, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 3rem 1.5rem 7rem; }
+  h1 { margin: 0; font-size: 1.75rem; letter-spacing: -.02em; }
+  header p { margin: .35rem 0 2rem; color: var(--muted); }
+
+  #groups { display: grid; gap: 1rem; }
+  #groups:empty::before {
+    content: "No groups yet. Add one to get started.";
+    padding: 2.5rem; text-align: center; color: var(--muted);
+    border: 2px dashed var(--border); border-radius: var(--radius);
+  }
+
+  fieldset {
+    display: grid; gap: .9rem; margin: 0; padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    box-shadow: inset 4px 0 0 var(--c), 0 1px 2px rgb(0 0 0 / .04);
+    transition: box-shadow .2s;
+  }
+  .row { display: flex; align-items: center; gap: .75rem; }
+
+  input, textarea { font: inherit; color: inherit; border: 1px solid transparent; border-radius: 8px; outline: none; transition: border-color .15s, background .15s; }
+  input:focus, textarea:focus { border-color: var(--c); background: var(--card); }
+  .name { flex: 1; padding: .3rem .5rem; margin-left: -.5rem; font-size: 1.15rem; font-weight: 600; background: transparent; }
+  .name:hover { background: var(--field); }
+
+  .colors { display: flex; gap: .45rem; }
+  .colors input {
+    appearance: none; width: 22px; height: 22px; margin: 0; border-radius: 50%; cursor: pointer;
+    background: var(--c); border: 2px solid var(--card); box-shadow: 0 0 0 1px var(--border);
+    transition: transform .1s, box-shadow .15s;
+  }
+  .colors input:hover { transform: scale(1.12); }
+  .colors input:checked { box-shadow: 0 0 0 2px var(--c); }
+
+  label { display: grid; gap: .35rem; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  textarea {
+    padding: .7rem .8rem; background: var(--field); border-color: var(--border); resize: vertical;
+    font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text);
+  }
+
+  button { font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px; border: 1px solid var(--border); padding: .55rem 1rem; background: var(--card); color: var(--text); transition: background .15s, transform .1s; }
+  button:hover { background: var(--field); }
+  button:active { transform: scale(.97); }
+  .remove { margin-left: auto; padding: .35rem .6rem; border-color: transparent; background: transparent; color: var(--muted); font-size: 1.1rem; line-height: 1; }
+  .remove:hover { color: #ef4444; background: rgb(239 68 68 / .1); }
+
+  footer {
+    position: fixed; inset: auto 0 0; padding: 1rem 1.5rem;
+    background: color-mix(in srgb, var(--bg) 80%, transparent); backdrop-filter: blur(12px); border-top: 1px solid var(--border);
+  }
+  footer .row { max-width: 680px; margin: 0 auto; }
+  #save { margin-left: auto; background: var(--primary); border-color: var(--primary); color: #fff; }
+  #save:hover { filter: brightness(1.08); }
+  #status { color: var(--muted); }
+</style>
+
+<main>
+  <header>
+    <h1>Auto Tab Groups</h1>
+    <p>Tabs from these domains are grouped automatically. Subdomains match too, and you can paste full URLs.</p>
+  </header>
+  <div id="groups"></div>
+</main>
+
+<footer>
+  <div class="row">
+    <button id="add" type="button">+ New group</button>
+    <span id="status" role="status"></span>
+    <button id="save" type="button">Save</button>
+  </div>
+</footer>
+
+<template id="group">
+  <fieldset>
+    <div class="row">
+      <input class="name" placeholder="Group name" aria-label="Name">
+      <button class="remove" type="button" title="Remove group" aria-label="Remove group">✕</button>
+    </div>
+    <div class="colors" role="radiogroup" aria-label="Color"></div>
+    <label>Domains
+      <textarea class="domains" rows="4" placeholder="example.com"></textarea>
+    </label>
+  </fieldset>
+</template>
+
+<script type="module" src="options.js"></script>
+</html>
