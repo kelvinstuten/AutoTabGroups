@@ -8,6 +8,7 @@ Images for the Chrome Web Store listing. Not part of the extension zip.
 | `screenshot-settings-light.png` | 1280×800 | Screenshot 2 (settings page, sample groups) |
 | `screenshot-settings-dark.png` | 1280×800 | Screenshot 3 (settings page, dark mode) |
 | `promo-small.png` | 440×280 | Small promo tile (from `promo-small.html`) |
+| `promo-marquee.png` | 1400×560 | Marquee promo tile and README banner (from `promo-marquee.html`) |
 
 To re-render an HTML source, run this from the project root:
 

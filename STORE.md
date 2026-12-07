@@ -1,6 +1,6 @@
 # Chrome Web Store listing
 
-Copy-paste texts for the Developer Dashboard.
+Copy-paste texts for the Chrome Web Store Developer Dashboard. Images are in `store/`.
 
 ## Store listing
 
@@ -40,6 +40,7 @@ Works in Chrome, Brave, Edge and other Chromium-based browsers.
 - Store icon: `icons/icon128.png`
 - Screenshots: `store/screenshot-hero.png`, `store/screenshot-settings-light.png`, `store/screenshot-settings-dark.png`
 - Small promo tile: `store/promo-small.png`
+- Marquee promo tile: `store/promo-marquee.png`
 
 ## Privacy practices
 
