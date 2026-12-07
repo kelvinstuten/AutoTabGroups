@@ -27,5 +27,6 @@ It starts with no groups: add your own on the settings page.
 | `background.js` | Listens to tabs and groups them |
 | `options.html` / `options.js` | Settings page |
 | `icons/` | Extension icon (16–128 px) |
+| `store/` | Chrome Web Store screenshots and promo tile |
 
 After changing the code, click the reload icon for the extension in `brave://extensions`.
