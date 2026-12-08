@@ -85,7 +85,7 @@
 <main>
   <header>
     <h1>Auto Tab Groups</h1>
-    <p>Tabs from these domains are grouped automatically. Subdomains match too, and you can paste full URLs.</p>
+    <p>Tabs from these domains are grouped automatically. If a domain is in more than one group, the top one wins.</p>
   </header>
   <div id="groups"></div>
 </main>
@@ -105,8 +105,8 @@
       <button class="remove" type="button" title="Remove group" aria-label="Remove group">✕</button>
     </div>
     <div class="colors" role="radiogroup" aria-label="Color"></div>
-    <label>Domains <span class="hint">One per line. Commas or spaces work too.</span>
-      <textarea class="domains" rows="4" placeholder="example.com&#10;mail.example.org&#10;https://www.example.net/page"></textarea>
+    <label>Domains <span class="hint">One per line, or separated by commas or spaces. Full URLs work, and subdomains match too.</span>
+      <textarea class="domains" rows="4" placeholder="example.com&#10;https://www.example.org/some/page&#10;example.net, example.io"></textarea>
     </label>
   </fieldset>
 </template>
