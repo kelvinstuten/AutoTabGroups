@@ -19,7 +19,7 @@ Auto Tab Groups keeps your tab bar tidy by sorting tabs into tab groups for you.
 
 HOW IT WORKS
 • Create a group and give it a name and a color
-• Add the domains that belong in it, one per line
+• Add the domains that belong in it: one per line, or separated by commas or spaces
 • Every tab you open on one of those domains lands in that group automatically
 
 FEATURES

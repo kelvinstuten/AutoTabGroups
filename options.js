@@ -29,7 +29,8 @@ function readGroups() {
     .map((el) => ({
       name: $('.name', el).value.trim(),
       color: el.dataset.color,
-      domains: $('.domains', el).value.split('\n').map(toDomain).filter(Boolean),
+      // One per line, but commas, semicolons and spaces work too. Duplicates are dropped.
+      domains: [...new Set($('.domains', el).value.split(/[\s,;]+/).map(toDomain).filter(Boolean))],
     }))
     .filter((g) => g.name);
 }
@@ -42,7 +43,10 @@ function showStatus(text) {
 $('#add').onclick = () => $('.name', addGroup()).focus();
 $('#save').onclick = async () => {
   try {
-    await chrome.storage.sync.set({ groups: readGroups() });
+    const groups = readGroups();
+    await chrome.storage.sync.set({ groups });
+    $('#groups').replaceChildren(); // redraw so the domains show as cleaned up, one per line
+    groups.forEach(addGroup);
     showStatus('Saved ✓');
   } catch (err) {
     showStatus(`Save failed: ${err.message}`);

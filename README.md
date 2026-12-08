@@ -4,7 +4,7 @@
 
 Sort your tabs into tab groups automatically, by domain. Everything runs in your own browser: no server, no account, no tracking. Works in Chrome, Brave and Edge.
 
-- **Click the icon** to open the settings page. Add a group, give it a name and a color, and list the domains that belong in it.
+- **Click the icon** to open the settings page. Add a group, give it a name and a color, and list the domains that belong in it: one per line, or separated by commas or spaces.
 - **Open a tab** on one of those domains and it lands in its group. If the group doesn't exist yet in that window, it is created.
 - **Subdomains match too**: `example.com` also catches `mail.example.com`. Pasting a full URL works; it is cleaned up to the domain.
 - **Save** regroups all open tabs right away.

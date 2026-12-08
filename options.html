@@ -60,6 +60,7 @@
   .colors input:checked { box-shadow: 0 0 0 2px var(--c); }
 
   label { display: grid; gap: .35rem; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+  .hint { font-size: .8rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
   textarea {
     padding: .7rem .8rem; background: var(--field); border-color: var(--border); resize: vertical;
     font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text);
@@ -104,8 +105,8 @@
       <button class="remove" type="button" title="Remove group" aria-label="Remove group">✕</button>
     </div>
     <div class="colors" role="radiogroup" aria-label="Color"></div>
-    <label>Domains
-      <textarea class="domains" rows="4" placeholder="example.com"></textarea>
+    <label>Domains <span class="hint">One per line. Commas or spaces work too.</span>
+      <textarea class="domains" rows="4" placeholder="example.com&#10;mail.example.org&#10;https://www.example.net/page"></textarea>
     </label>
   </fieldset>
 </template>
