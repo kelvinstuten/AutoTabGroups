@@ -9,7 +9,13 @@ async function sortTab(tab, groups) {
   const rule = findGroup(groups, tab.url);
   if (!rule) return;
 
-  const [group] = await chrome.tabGroups.query({ windowId: tab.windowId, title: rule.name });
+  // After a browser restart the restored group can show up next to one we already made.
+  // Keep the first group with this name and move the tabs of any others into it.
+  const [group, ...duplicates] = await chrome.tabGroups.query({ windowId: tab.windowId, title: rule.name });
+  for (const duplicate of duplicates) {
+    const tabIds = (await chrome.tabs.query({ groupId: duplicate.id })).map((t) => t.id);
+    if (tabIds.length) await chrome.tabs.group({ tabIds, groupId: group.id });
+  }
   if (group?.id === tab.groupId) return;
 
   const groupId = await chrome.tabs.group({
@@ -29,6 +35,8 @@ async function sortAllTabs() {
 chrome.runtime.onInstalled.addListener(() => enqueue(sortAllTabs));
 chrome.runtime.onStartup.addListener(() => enqueue(sortAllTabs));
 chrome.storage.onChanged.addListener(() => enqueue(sortAllTabs));
+// Restored groups get their title a moment after startup, so check again when one changes.
+chrome.tabGroups.onUpdated.addListener(() => enqueue(sortAllTabs));
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
 
 chrome.tabs.onUpdated.addListener((_id, change, tab) => {
