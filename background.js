@@ -16,6 +16,8 @@ async function sortTab(tab, groups) {
     const tabIds = (await chrome.tabs.query({ groupId: duplicate.id })).map((t) => t.id);
     if (tabIds.length) await chrome.tabs.group({ tabIds, groupId: group.id });
   }
+  // The settings page decides the color, also for a group that already exists.
+  if (group && group.color !== rule.color) await chrome.tabGroups.update(group.id, { color: rule.color });
   if (group?.id === tab.groupId) return;
 
   const groupId = await chrome.tabs.group({
