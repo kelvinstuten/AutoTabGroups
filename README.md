@@ -8,6 +8,7 @@ Sort your tabs into tab groups automatically, by domain. Everything runs in your
 - **Open a tab** on one of those domains and it lands in its group. If the group doesn't exist yet in that window, it is created.
 - **Subdomains match too**: `example.com` also catches `mail.example.com`. Pasting a full URL works; it is cleaned up to the domain.
 - **Save** regroups all open tabs right away.
+- **Change a group's color in the tab bar** and the settings follow, so the color stays the same in every window.
 - **Left alone**: pinned tabs and tabs that don't match any group.
 - **Groups are found by name, per window.** Close or ungroup one and it comes back the next time a matching tab loads a page. Rename a group in the settings, not in the tab bar, or a new one with the old name appears.
 

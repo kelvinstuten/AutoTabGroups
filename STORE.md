@@ -26,6 +26,7 @@ FEATURES
 • Subdomains match too: example.com also catches mail.example.com
 • Paste full URLs; they are cleaned up to the domain
 • Open tabs are sorted as soon as you save
+• Change a group's color in the tab bar and the settings follow
 • Pinned tabs and tabs that don't match are left alone
 • Groups are per window and are recreated when needed
 • Your settings sync across devices with browser sync
@@ -59,7 +60,7 @@ Needed to read the URL of each tab so it can be matched against the user's domai
 **Permission justification — tabGroups:**
 
 ```
-Needed to create tab groups, set their name and color, and move matching tabs into them.
+Needed to create tab groups, set their name and color, move matching tabs into them, and notice when the user changes a group's color.
 ```
 
 **Permission justification — storage:**

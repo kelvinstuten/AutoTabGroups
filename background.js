@@ -37,8 +37,20 @@ async function sortAllTabs() {
 chrome.runtime.onInstalled.addListener(() => enqueue(sortAllTabs));
 chrome.runtime.onStartup.addListener(() => enqueue(sortAllTabs));
 chrome.storage.onChanged.addListener(() => enqueue(sortAllTabs));
-// Restored groups get their title a moment after startup, so check again when one changes.
-chrome.tabGroups.onUpdated.addListener(() => enqueue(sortAllTabs));
+// A color picked in the browser is saved to the settings, which then apply it to the
+// same group in other windows. Any other change (like a restored group getting its
+// title after startup) gets a fresh sorting pass.
+chrome.tabGroups.onUpdated.addListener(({ id }) =>
+  enqueue(async () => {
+    const group = await chrome.tabGroups.get(id).catch(() => undefined);
+    const groups = await getGroups();
+    const rule = group && groups.find((g) => g.name === group.title);
+    if (rule && rule.color !== group.color) {
+      rule.color = group.color;
+      await chrome.storage.sync.set({ groups });
+    } else await sortAllTabs();
+  }),
+);
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
 
 chrome.tabs.onUpdated.addListener((_id, change, tab) => {
