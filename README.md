@@ -48,7 +48,11 @@ options.html    the settings page (markup and styles)
 options.js      draws the groups, reads them back and saves them
 icons/          logo.svg is the logo; icon-16/32/48/128.png are exported from it for the toolbar
 store/          Chrome Web Store graphics (not in the zip); texts in STORE.md, privacy policy in PRIVACY.md
+LICENSE         source-available, all rights reserved; contributions through pull requests
 ```
 
 How it fits together: the settings page only writes the groups to storage. The background worker listens to `chrome.storage.onChanged` and regroups every open tab, and to `chrome.tabs.onUpdated` for each new page. Grouping runs one tab at a time, so two tabs loading together never create the same group twice.
 
+## License
+
+Source-available, all rights reserved. You can use Auto Tab Groups and contribute through pull requests; you can't reuse or redistribute its code. See [LICENSE](LICENSE).
