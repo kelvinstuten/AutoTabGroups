@@ -9,6 +9,8 @@ export const toDomain = (input) =>
   input.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').split(/[/?#:]/)[0];
 
 // A domain also matches its subdomains: "example.com" matches "mail.example.com".
+export const matches = (host, domain) => host === domain || host.endsWith(`.${domain}`);
+
 export const findGroup = (groups, url) => {
   let host;
   try {
@@ -16,5 +18,5 @@ export const findGroup = (groups, url) => {
   } catch {
     return undefined;
   }
-  return groups.find((g) => g.domains.some((d) => host === d || host.endsWith(`.${d}`)));
+  return groups.find((g) => g.domains.some((d) => matches(host, d)));
 };

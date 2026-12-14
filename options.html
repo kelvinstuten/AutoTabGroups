@@ -66,6 +66,10 @@
     font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text);
   }
 
+  .warning { margin: 0; padding: .55rem .8rem; border-radius: 8px; font-size: .85rem; color: #b45309; background: rgb(245 158 11 / .12); }
+  .warning:empty { display: none; }
+  @media (prefers-color-scheme: dark) { .warning { color: #fbbf24; } }
+
   button { font: inherit; font-weight: 600; cursor: pointer; border-radius: 8px; border: 1px solid var(--border); padding: .55rem 1rem; background: var(--card); color: var(--text); transition: background .15s, transform .1s; }
   button:hover { background: var(--field); }
   button:active { transform: scale(.97); }
@@ -108,6 +112,7 @@
     <label>Domains <span class="hint">One per line, or separated by commas or spaces. Full URLs work, and subdomains match too.</span>
       <textarea class="domains" rows="4" placeholder="example.com&#10;https://www.example.org/some/page&#10;example.net, example.io"></textarea>
     </label>
+    <p class="warning" role="status"></p>
   </fieldset>
 </template>
 
