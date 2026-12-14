@@ -6,6 +6,8 @@
 
 Part of a small set of browser tools that run locally. No account. No server. No tracking.
 
+<a href="https://chromewebstore.google.com/detail/auto-tab-groups/iofemicojgilacoihakcpeiakpanhdfl"><img src="store/chrome-web-store-badge.png" width="280" alt="Available in the Chrome Web Store"></a>
+
 - **Click the icon** to open the settings page. Add a group, give it a name and a color, and list the domains that belong in it: one per line, or separated by commas or spaces.
 - **Open a tab** on one of those domains and it lands in its group. If the group doesn't exist yet in that window, it is created.
 - **Subdomains match too**: `example.com` also catches `mail.example.com`. Pasting a full URL works; it is cleaned up to the domain.
@@ -24,13 +26,20 @@ Part of a small set of browser tools that run locally. No account. No server. No
 
 The images in `store/` are the Chrome Web Store graphics; the listing texts are in [STORE.md](STORE.md), the privacy policy in [PRIVACY.md](PRIVACY.md).
 
-## Install (developer mode)
+## Install
+
+Get it from the [Chrome Web Store](https://chromewebstore.google.com/detail/auto-tab-groups/iofemicojgilacoihakcpeiakpanhdfl). It works in Chrome, Brave, Edge and other Chromium browsers. Pin the orange folder icon to the toolbar and click it to add your first group.
+
+It asks to read your tabs: it needs the URL of each tab to match it against your domains. Nothing leaves your browser.
+
+<details>
+<summary>Install from source (developer mode)</summary>
 
 1. Open `brave://extensions` (or `chrome://extensions`) and turn on **Developer mode**.
 2. **Load unpacked** → choose this folder.
 3. Pin the orange folder icon to the toolbar.
 
-It asks to read your tabs: it needs the URL of each tab to match it against your domains. Nothing leaves your browser.
+</details>
 
 ## Your data
 
@@ -47,7 +56,7 @@ rules.js        shared logic: reading the groups from storage, cleaning up domai
 options.html    the settings page (markup and styles)
 options.js      draws the groups, reads them back and saves them
 icons/          logo.svg is the logo; icon-16/32/48/128.png are exported from it for the toolbar
-store/          Chrome Web Store graphics (not in the zip); texts in STORE.md, privacy policy in PRIVACY.md
+store/          Chrome Web Store graphics and the README badge (not in the zip); texts in STORE.md, privacy policy in PRIVACY.md
 LICENSE         source-available, all rights reserved; contributions through pull requests
 ```
 
