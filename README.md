@@ -2,7 +2,9 @@
 
 ![Auto Tab Groups](store/promo-marquee-1400x560.png)
 
-Sort your tabs into tab groups automatically, by domain. Everything runs in your own browser: no server, no account, no tracking. Works in Chrome, Brave and Edge.
+**Never sort a tab by hand again.** Auto Tab Groups puts every tab into the right group the moment it opens, based on the website. Set it up once and your tab bar stays tidy. Works in Chrome, Brave and Edge.
+
+Part of a small set of browser tools that run locally. No account. No server. No tracking.
 
 - **Click the icon** to open the settings page. Add a group, give it a name and a color, and list the domains that belong in it: one per line, or separated by commas or spaces.
 - **Open a tab** on one of those domains and it lands in its group. If the group doesn't exist yet in that window, it is created.
@@ -15,9 +17,9 @@ Sort your tabs into tab groups automatically, by domain. Everything runs in your
 ## Screenshots
 
 <p>
-  <img src="store/screenshot-1-groups.png" width="100%" alt="Tabs sorted into Work, Social and News groups">
-  <img src="store/screenshot-2-settings.png" width="49%" alt="Settings page, light theme">
-  <img src="store/screenshot-3-dark.png" width="49%" alt="Settings page, dark theme">
+  <img src="store/screenshot-1-before-after.png" width="100%" alt="A cluttered tab bar before, and the same tabs sorted into groups after">
+  <img src="store/screenshot-3-settings.png" width="49%" alt="Settings page, light theme">
+  <img src="store/screenshot-4-dark.png" width="49%" alt="Settings page, dark theme">
 </p>
 
 The images in `store/` are the Chrome Web Store graphics; the listing texts are in [STORE.md](STORE.md), the privacy policy in [PRIVACY.md](PRIVACY.md).

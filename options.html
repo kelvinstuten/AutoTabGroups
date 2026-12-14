@@ -31,6 +31,8 @@
   header p { margin: .35rem 0 2rem; color: var(--muted); }
 
   #groups { display: grid; gap: 1rem; }
+  .more { margin: 2.5rem 0 0; text-align: center; font-size: .8rem; color: var(--muted); }
+  .more a { color: inherit; font-weight: 600; }
   #groups:empty::before {
     content: "No groups yet. Add one to get started.";
     padding: 2.5rem; text-align: center; color: var(--muted);
@@ -92,6 +94,10 @@
     <p>Tabs from these domains are grouped automatically. If a domain is in more than one group, the top one wins.</p>
   </header>
   <div id="groups"></div>
+  <p class="more">More local-first browser tools:
+    <a href="https://github.com/kelvinstuten/PriceWatchy" target="_blank">PriceWatchy</a> ·
+    <a href="https://github.com/kelvinstuten/QuickWatchPiP" target="_blank">QuickWatchPiP</a>
+  </p>
 </main>
 
 <footer>

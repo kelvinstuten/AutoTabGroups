@@ -4,9 +4,9 @@ Copy-paste texts for the Developer Dashboard. Upload `dist/AutoTabGroups-<versio
 
 ## Store listing
 
-**Title:** Auto Tab Groups (taken from `manifest.json`)
+**Title:** Auto Tab Groups – Sort Tabs by Website (taken from `manifest.json`)
 
-**Summary** (from `manifest.json`): Automatically moves tabs into tab groups based on their domain.
+**Summary** (from `manifest.json`, max 132 characters): Tabs sort themselves into groups by website. Set it up once, and your tab bar stays tidy. Runs locally, no account, no tracking.
 
 **Category:** Productivity → Tools
 
@@ -15,31 +15,37 @@ Copy-paste texts for the Developer Dashboard. Upload `dist/AutoTabGroups-<versio
 **Description:**
 
 ```
-Auto Tab Groups keeps your tab bar tidy by sorting tabs into tab groups for you.
+40 tabs open and no idea where your work went?
 
-HOW IT WORKS
-• Create a group and give it a name and a color
-• Add the domains that belong in it: one per line, or separated by commas or spaces
-• Every tab you open on one of those domains lands in that group automatically
+Auto Tab Groups sorts every tab into the right group the moment it opens. Work in one group, shopping in another, the news in a third. You set it up once and never drag a tab again.
 
-FEATURES
+WHY IT HELPS
+• Find a tab by its group, not by squinting at 40 tiny icons
+• Collapse what you're not using and focus on what you are
+• Your tab bar stays tidy without you thinking about it
+
+SET UP IN A MINUTE
+1. Click the icon and add a group, for example "Work"
+2. Pick a color and list the websites that belong in it
+3. Done. Open tabs are sorted right away, new ones as they open
+
+SMART, NOT FUSSY
 • Subdomains match too: example.com also catches mail.example.com
-• Paste full URLs; they are cleaned up to the domain
-• Open tabs are sorted as soon as you save
+• Paste a full URL; it's cleaned up to the website
+• A warning shows if a website is already in a group higher up
 • Change a group's color in the tab bar and the settings follow
 • Pinned tabs and tabs that don't match are left alone
-• Groups are per window and are recreated when needed
-• Your settings sync across devices with browser sync
+• Your groups sync across devices with browser sync
 
-PRIVACY
-Auto Tab Groups doesn't collect or send any data. Everything runs locally in your browser.
+LOCAL BY DESIGN
+No account. No server. No tracking. Auto Tab Groups doesn't collect or send any data; everything runs in your own browser.
 
-Works in Chrome, Brave, Edge and other Chromium-based browsers.
+Works in Chrome, Brave, Edge and other Chromium browsers.
 ```
 
 **Graphics:**
 - Store icon: `icons/icon-128.png`
-- Screenshots: `store/screenshot-1-groups.png`, `store/screenshot-2-settings.png`, `store/screenshot-3-dark.png`
+- Screenshots, in this order: `store/screenshot-1-before-after.png`, `store/screenshot-2-groups.png`, `store/screenshot-3-settings.png`, `store/screenshot-4-dark.png`
 - Small promo tile: `store/promo-small-440x280.png`
 - Marquee promo tile: `store/promo-marquee-1400x560.png`
 
@@ -79,7 +85,7 @@ Stores the user's group settings (names, colors and domains) with chrome.storage
 
 ```
 No account or login needed.
-1. Click the Auto Tab Groups icon. The settings page opens in a tab.
+1. Click the Auto Tab Groups icon (orange folder). The settings page opens in a tab.
 2. Press + New group, name it Test, pick a color and add the domain example.com. Press Save.
 3. Open https://example.com in a new tab. It moves into a tab group named Test.
 4. Open https://www.example.com as well; it joins the same group (subdomains match).
