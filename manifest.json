@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Auto Tab Groups – Sort Tabs by Website",
-  "version": "1.2.3",
+  "version": "1.3.0",
   "minimum_chrome_version": "111",
   "description": "Tabs sort themselves into groups by website. Set it up once, and your tab bar stays tidy. Runs locally, no account, no tracking.",
   "permissions": ["tabs", "tabGroups", "storage"],

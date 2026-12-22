@@ -10,10 +10,11 @@ const copy = structuredClone;
 
 let tabs, groups, settings, session;
 let nextId = 100;
+let opened = 0;
 const dropEmpty = () => (groups = groups.filter((g) => tabs.some((t) => t.groupId === g.id)));
 
 globalThis.chrome = {
-  runtime: { onInstalled: event('installed'), onStartup: event('startup') },
+  runtime: { onInstalled: event('installed'), onStartup: event('startup'), openOptionsPage: () => opened++ },
   action: { onClicked: event('click') },
   storage: {
     sync: {
@@ -46,6 +47,7 @@ globalThis.chrome = {
       return groupId;
     },
   },
+  windows: { get: async (id) => ({ id, type: id === 9 ? 'popup' : 'normal' }) },
   tabGroups: {
     TAB_GROUP_ID_NONE: -1,
     onUpdated: event('group'),
@@ -160,6 +162,27 @@ test('renaming a group in the settings takes its tabs along', async () => {
   await chrome.storage.sync.set({ groups: [{ ...settings.groups[0], name: 'Leisure' }] });
   await settle();
   assert.equal(titleOf(1), 'Leisure');
+});
+
+test('popups and pinned tabs are left alone, an unpinned tab is sorted', async () => {
+  tabs = [tab(1, 'reddit.com', -1, 9), { ...tab(2, 'reddit.com'), pinned: true }];
+  load(1); load(2);
+  await settle();
+  assert.equal(groups.length, 0);
+  tabs[1].pinned = false;
+  fire('tab', 2, { pinned: false });
+  await settle();
+  assert.equal(titleOf(2), 'Fun');
+});
+
+test('the settings open after installing, not after an update', async () => {
+  opened = 0;
+  fire('installed', { reason: 'update' });
+  await settle();
+  assert.equal(opened, 0);
+  fire('installed', { reason: 'install' });
+  await settle();
+  assert.equal(opened, 1);
 });
 
 test('changed domains sort the open tabs', async () => {

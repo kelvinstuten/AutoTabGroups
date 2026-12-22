@@ -17,6 +17,7 @@ async function sortTab(tab, groups, ownNames = groups.map((g) => g.name)) {
 
   const [group] = await chrome.tabGroups.query({ windowId: tab.windowId, title: rule.name });
   if (group?.id === tab.groupId) return;
+  if ((await chrome.windows.get(tab.windowId)).type !== 'normal') return; // popups can't have groups
 
   const groupId = await chrome.tabs.group({
     tabIds: tab.id,
@@ -63,12 +64,19 @@ async function sortAllTabs(oldGroups = []) {
 
 const tidy = async () => tidyGroups(await getGroups());
 
-chrome.runtime.onInstalled.addListener(() => enqueue(() => sortAllTabs()));
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === 'install') chrome.runtime.openOptionsPage(); // nothing happens until there is a group
+  enqueue(() => sortAllTabs());
+});
 chrome.runtime.onStartup.addListener(() => enqueue(() => sortAllTabs()));
 chrome.action.onClicked.addListener(() => chrome.runtime.openOptionsPage());
 
 chrome.tabs.onUpdated.addListener((id, change) => {
-  if (change.url) enqueue(async () => sortTab(await chrome.tabs.get(id), await getGroups()));
+  if (!change.url && change.pinned !== false) return; // a new page, or just unpinned
+  enqueue(async () => {
+    const tab = await chrome.tabs.get(id).catch(() => undefined); // may be closed by now
+    if (tab) await sortTab(tab, await getGroups());
+  });
 });
 
 // Only names and domains decide where tabs go; a new color doesn't need a re-sort.

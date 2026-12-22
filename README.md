@@ -8,9 +8,10 @@ Part of a small set of browser tools that run locally. No account. No server. No
 
 <a href="https://chromewebstore.google.com/detail/auto-tab-groups/iofemicojgilacoihakcpeiakpanhdfl"><img src="store/chrome-web-store-badge.png" width="280" alt="Available in the Chrome Web Store"></a>
 
-- **Click the icon** to open the settings page. Add a group, give it a name and a color, and list the domains that belong in it: one per line, or separated by commas or spaces.
+- **The settings page** opens after installing, and when you click the icon. Add a group, give it a name and a color, and list the domains that belong in it: one per line, or separated by commas or spaces.
 - **Open a tab** on one of those domains and it lands in its group. If the group doesn't exist yet in that window, it is created.
 - **Subdomains match too**: `example.com` also catches `mail.example.com`. Pasting a full URL works; it is cleaned up to the domain, without `www.`.
+- **The most specific domain wins**: put `example.com` in one group and `mail.example.com` in another, and each tab goes to the right one. If the same domain is in two groups, the top one wins and the settings page warns you.
 - **Save** regroups all open tabs right away.
 - **Change a group's color in the tab bar** and the settings follow, so the color stays the same in every window.
 - **Left alone**: pinned tabs and tabs that don't match any group. Tabs in a group that isn't in your settings stay there too, whether you made it or another tool did (an AI assistant, for example). A tab you ungroup stays loose until it loads another page on a listed domain, you save changed domains, or the browser restarts.
@@ -45,6 +46,7 @@ It asks to read your tabs: it needs the URL of each tab to match it against your
 
 - Your groups are stored with the browser's extension sync (`chrome.storage.sync`), so they follow you to other computers signed in to the same browser account.
 - In Brave this depends on Brave Sync; check it with two installs if you rely on it.
+- **Seeing the same group twice below the address bar?** Those are the browser's own *saved* tab groups: it keeps a group after you close it. Extensions can't see or clean those up. Right-click the extra one to delete it, or hide tab groups by right-clicking the bookmarks bar.
 - **Removing the extension deletes your groups.** Reinstalling starts empty.
 
 ## Code

@@ -21,12 +21,16 @@ test('toDomain cleans up what people paste', () => {
   for (const [input, expected] of Object.entries(cases)) assert.equal(toDomain(input), expected, input);
 });
 
-test('findGroup matches subdomains, and the top group wins', () => {
+test('findGroup matches subdomains, and the most specific domain wins', () => {
   const groups = [
     { name: 'A', domains: ['example.com'] },
-    { name: 'B', domains: ['mail.example.com', 'other.com'] },
+    { name: 'B', domains: ['mail.example.com', 'other.com', 'example.com'] },
   ];
-  assert.equal(findGroup(groups, 'https://mail.example.com/x').name, 'A');
+  for (const order of [groups, groups.toReversed()]) {
+    assert.equal(findGroup(order, 'https://mail.example.com/x').name, 'B');
+    assert.equal(findGroup(order, 'https://a.mail.example.com/x').name, 'B');
+  }
+  assert.equal(findGroup(groups, 'https://docs.example.com').name, 'A'); // same domain twice: top one
   assert.equal(findGroup(groups, 'https://other.com').name, 'B');
   assert.equal(findGroup(groups, 'https://notexample.com'), undefined);
   assert.equal(findGroup(groups, 'not a url'), undefined);

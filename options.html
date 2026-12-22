@@ -6,8 +6,8 @@
 <style>
   :root {
     color-scheme: light dark;
-    --bg: #f4f5f7; --card: #fff; --text: #1f2328; --muted: #6b7280;
-    --border: #e3e5e8; --field: #f8f9fa; --primary: #fb542b; --radius: 12px;
+    --bg: #f4f5f7; --card: #fff; --text: #1f2328; --muted: #5f6673;
+    --border: #e3e5e8; --field: #f8f9fa; --primary: #d6401a; --radius: 12px;
   }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #16171b; --card: #1f2126; --text: #e8e9ec; --muted: #9aa0aa; --border: #2e3138; --field: #26292f; }
@@ -59,6 +59,7 @@
     transition: transform .1s, box-shadow .15s;
   }
   .colors input:hover { transform: scale(1.12); }
+  .colors input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
   .colors input:checked { box-shadow: 0 0 0 2px var(--c); }
 
   label { display: grid; gap: .35rem; font-size: .75rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
@@ -91,7 +92,7 @@
 <main>
   <header>
     <h1>Auto Tab Groups</h1>
-    <p>Tabs from these domains are grouped automatically. If a domain is in more than one group, the top one wins. Tabs that you or another tool put in a group that isn't listed here stay in that group.</p>
+    <p>Tabs from these domains are grouped automatically. The most specific domain wins: mail.example.com goes before example.com. Tabs that you or another tool put in a group that isn't listed here stay in that group.</p>
   </header>
   <div id="groups"></div>
   <p class="more">More local-first browser tools:

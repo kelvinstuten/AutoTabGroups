@@ -1,4 +1,4 @@
-import { COLORS, getGroups, matches, toDomain } from './rules.js';
+import { COLORS, getGroups, toDomain } from './rules.js';
 
 const $ = (selector, root = document) => root.querySelector(selector);
 let count = 0;
@@ -52,15 +52,15 @@ function checkGroups() {
     const domains = entries.map(toDomain).filter(Boolean);
     const invalid = entries.filter((e) => !toDomain(e));
     const incomplete = domains.filter((d) => !d.includes('.') && d !== 'localhost');
-    const caught = domains.flatMap((d) => {
-      const winner = above.find((g) => g.domains.some((a) => matches(d, a)));
+    const duplicate = domains.flatMap((d) => {
+      const winner = above.find((g) => g.domains.includes(d));
       return winner ? [`${d} (in ${winner.name})`] : [];
     });
     $('.warning', el).textContent = [
       !name && entries.length && 'Give this group a name to save it.',
       invalid.length && `Not a valid domain: ${invalid.join(', ')}`,
       incomplete.length && `Is this the full domain, like example.com? ${incomplete.join(', ')}`,
-      caught.length && `Already caught by a group higher up, so not used here: ${caught.join(', ')}`,
+      duplicate.length && `Already in a group higher up, so not used here: ${duplicate.join(', ')}`,
     ].filter(Boolean).join('\n');
     if ((!name && entries.length) || invalid.length) blocked ??= el;
     if (name) above.push({ name, domains });
@@ -74,6 +74,13 @@ function showStatus(text) {
   clearTimeout(statusTimer);
   statusTimer = setTimeout(() => ($('#status').textContent = ''), 4000);
 }
+
+// Lets the browser ask before closing the page with unsaved changes.
+let saved;
+const markSaved = () => (saved = JSON.stringify(readGroups()));
+window.onbeforeunload = (e) => {
+  if (JSON.stringify(readGroups()) !== saved) e.preventDefault();
+};
 
 $('#add').onclick = () => $('.name', addGroup()).focus();
 $('#save').onclick = async () => {
@@ -89,6 +96,7 @@ $('#save').onclick = async () => {
     $('#groups').replaceChildren(); // redraw so the domains show as cleaned up, one per line
     groups.forEach(addGroup);
     checkGroups();
+    markSaved();
     showStatus('Saved ✓');
   } catch (err) {
     showStatus(`Save failed: ${err.message}`);
@@ -97,6 +105,7 @@ $('#save').onclick = async () => {
 
 // A color picked in the tab bar while this page is open: show it, or Save would undo it.
 chrome.storage.sync.onChanged.addListener(({ groups }) => {
+  const unchanged = JSON.stringify(readGroups()) === saved;
   for (const { name, color } of groups?.newValue ?? []) {
     const old = groups.oldValue?.find((g) => g.name === name);
     for (const el of cards()) {
@@ -105,8 +114,10 @@ chrome.storage.sync.onChanged.addListener(({ groups }) => {
       $(`.colors [value=${color}]`, el).checked = true;
     }
   }
+  if (unchanged) markSaved();
 });
 
 $('#groups').oninput = checkGroups;
 (await getGroups()).forEach(addGroup);
 checkGroups();
+markSaved();

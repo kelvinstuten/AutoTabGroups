@@ -32,7 +32,8 @@ SET UP IN A MINUTE
 SMART, NOT FUSSY
 • Subdomains match too: example.com also catches mail.example.com
 • Paste a full URL; it's cleaned up to the website
-• A warning shows if a website is already in a group higher up
+• The most specific website wins: mail.example.com can have its own group next to example.com
+• A warning shows if the same website is in two groups
 • Change a group's color in the tab bar and the settings follow
 • Pinned tabs and tabs that don't match are left alone
 • Tabs in your own groups, or in an AI assistant's group, stay where they are
@@ -86,7 +87,7 @@ Stores the user's group settings (names, colors and domains) with chrome.storage
 
 ```
 No account or login needed.
-1. Click the Auto Tab Groups icon (orange folder). The settings page opens in a tab.
+1. The settings page opens in a tab after installing. Later, click the Auto Tab Groups icon (orange folder) to open it.
 2. Press + New group, name it Test, pick a color and add the domain example.com. Press Save.
 3. Open https://example.com in a new tab. It moves into a tab group named Test.
 4. Open https://www.example.com as well; it joins the same group (subdomains match).
