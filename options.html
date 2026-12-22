@@ -68,7 +68,7 @@
     font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, monospace; text-transform: none; letter-spacing: 0; font-weight: 400; color: var(--text);
   }
 
-  .warning { margin: 0; padding: .55rem .8rem; border-radius: 8px; font-size: .85rem; color: #b45309; background: rgb(245 158 11 / .12); }
+  .warning { margin: 0; white-space: pre-line; padding: .55rem .8rem; border-radius: 8px; font-size: .85rem; color: #b45309; background: rgb(245 158 11 / .12); }
   .warning:empty { display: none; }
   @media (prefers-color-scheme: dark) { .warning { color: #fbbf24; } }
 
@@ -91,7 +91,7 @@
 <main>
   <header>
     <h1>Auto Tab Groups</h1>
-    <p>Tabs from these domains are grouped automatically. If a domain is in more than one group, the top one wins.</p>
+    <p>Tabs from these domains are grouped automatically. If a domain is in more than one group, the top one wins. Tabs that you or another tool put in a group that isn't listed here stay in that group.</p>
   </header>
   <div id="groups"></div>
   <p class="more">More local-first browser tools:

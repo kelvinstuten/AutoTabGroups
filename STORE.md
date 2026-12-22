@@ -35,6 +35,7 @@ SMART, NOT FUSSY
 • A warning shows if a website is already in a group higher up
 • Change a group's color in the tab bar and the settings follow
 • Pinned tabs and tabs that don't match are left alone
+• Tabs in your own groups, or in an AI assistant's group, stay where they are
 • Your groups sync across devices with browser sync
 
 LOCAL BY DESIGN

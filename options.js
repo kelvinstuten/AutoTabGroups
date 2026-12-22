@@ -21,7 +21,7 @@ function addGroup({ name = '', color = 'blue', domains = [] } = {}) {
   $('.domains', el).value = domains.join('\n');
   $('.remove', el).onclick = () => {
     el.remove();
-    checkOverlaps();
+    checkGroups();
   };
   $('#groups').append(el);
   return el;
@@ -29,52 +29,84 @@ function addGroup({ name = '', color = 'blue', domains = [] } = {}) {
 
 const cards = () => [...document.querySelectorAll('#groups > fieldset')];
 
-// One per line, but commas, semicolons and spaces work too. Duplicates are dropped.
-const readDomains = (el) =>
-  [...new Set($('.domains', el).value.split(/[\s,;]+/).map(toDomain).filter(Boolean))];
+// One per line, but commas, semicolons and spaces work too.
+const readEntries = (el) => $('.domains', el).value.split(/[\s,;]+/).filter(Boolean);
 
-function readGroups() {
-  return cards()
-    .map((el) => ({ name: $('.name', el).value.trim(), color: el.dataset.color, domains: readDomains(el) }))
-    .filter((g) => g.name);
-}
+// Cards without a name and without domains are left out; duplicate domains are dropped.
+const readGroups = () =>
+  cards()
+    .map((el) => ({
+      name: $('.name', el).value.trim(),
+      color: el.dataset.color,
+      domains: [...new Set(readEntries(el).map(toDomain))],
+    }))
+    .filter((g) => g.name || g.domains.length);
 
-// The top group wins, so warn about domains that a group higher up already catches.
-function checkOverlaps() {
+// Shows what won't work as expected under each group. Returns the first card that can't be saved.
+function checkGroups() {
   const above = [];
+  let blocked;
   for (const el of cards()) {
     const name = $('.name', el).value.trim();
-    const domains = readDomains(el);
+    const entries = readEntries(el);
+    const domains = entries.map(toDomain).filter(Boolean);
+    const invalid = entries.filter((e) => !toDomain(e));
+    const incomplete = domains.filter((d) => !d.includes('.') && d !== 'localhost');
     const caught = domains.flatMap((d) => {
       const winner = above.find((g) => g.domains.some((a) => matches(d, a)));
       return winner ? [`${d} (in ${winner.name})`] : [];
     });
-    $('.warning', el).textContent = caught.length
-      ? `Already caught by a group higher up, so not used here: ${caught.join(', ')}`
-      : '';
+    $('.warning', el).textContent = [
+      !name && entries.length && 'Give this group a name to save it.',
+      invalid.length && `Not a valid domain: ${invalid.join(', ')}`,
+      incomplete.length && `Is this the full domain, like example.com? ${incomplete.join(', ')}`,
+      caught.length && `Already caught by a group higher up, so not used here: ${caught.join(', ')}`,
+    ].filter(Boolean).join('\n');
+    if ((!name && entries.length) || invalid.length) blocked ??= el;
     if (name) above.push({ name, domains });
   }
+  return blocked;
 }
 
+let statusTimer;
 function showStatus(text) {
   $('#status').textContent = text;
-  setTimeout(() => ($('#status').textContent = ''), 2500);
+  clearTimeout(statusTimer);
+  statusTimer = setTimeout(() => ($('#status').textContent = ''), 4000);
 }
 
 $('#add').onclick = () => $('.name', addGroup()).focus();
 $('#save').onclick = async () => {
+  const blocked = checkGroups();
+  if (blocked) {
+    showStatus('Not saved: see the note in the group');
+    $($('.name', blocked).value.trim() ? '.domains' : '.name', blocked).focus();
+    return;
+  }
   try {
     const groups = readGroups();
     await chrome.storage.sync.set({ groups });
     $('#groups').replaceChildren(); // redraw so the domains show as cleaned up, one per line
     groups.forEach(addGroup);
-    checkOverlaps();
+    checkGroups();
     showStatus('Saved ✓');
   } catch (err) {
     showStatus(`Save failed: ${err.message}`);
   }
 };
 
-$('#groups').oninput = checkOverlaps;
+// A color picked in the tab bar while this page is open: show it, or Save would undo it.
+chrome.storage.sync.onChanged.addListener(({ groups }) => {
+  for (const { name, color } of groups?.newValue ?? []) {
+    const old = groups.oldValue?.find((g) => g.name === name);
+    for (const el of cards()) {
+      if ($('.name', el).value.trim() !== name || el.dataset.color !== old?.color) continue;
+      el.dataset.color = color;
+      $(`.colors [value=${color}]`, el).checked = true;
+    }
+  }
+});
+
+$('#groups').oninput = checkGroups;
 (await getGroups()).forEach(addGroup);
-checkOverlaps();
+checkGroups();

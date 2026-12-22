@@ -4,9 +4,16 @@ export const COLORS = ['grey', 'blue', 'red', 'yellow', 'green', 'pink', 'purple
 
 export const getGroups = async () => (await chrome.storage.sync.get({ groups: [] })).groups;
 
-// Accepts "https://foo.com/bar" or "foo.com" and returns "foo.com".
-export const toDomain = (input) =>
-  input.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').split(/[/?#:]/)[0];
+// Cleans up what people paste: "https://www.foo.com/bar" and "*.foo.com" both become "foo.com".
+// Returns '' when it can't be a domain.
+export const toDomain = (input) => {
+  const address = input.trim().replace(/^[a-z][a-z\d+.-]*:\/\//i, '').replace(/^\*\./, '');
+  try {
+    return new URL(`http://${address}`).hostname.replace(/\.$/, '').replace(/^www\.(?=.+\.)/, '');
+  } catch {
+    return '';
+  }
+};
 
 // A domain also matches its subdomains: "example.com" matches "mail.example.com".
 export const matches = (host, domain) => host === domain || host.endsWith(`.${domain}`);

@@ -10,10 +10,10 @@ Part of a small set of browser tools that run locally. No account. No server. No
 
 - **Click the icon** to open the settings page. Add a group, give it a name and a color, and list the domains that belong in it: one per line, or separated by commas or spaces.
 - **Open a tab** on one of those domains and it lands in its group. If the group doesn't exist yet in that window, it is created.
-- **Subdomains match too**: `example.com` also catches `mail.example.com`. Pasting a full URL works; it is cleaned up to the domain.
+- **Subdomains match too**: `example.com` also catches `mail.example.com`. Pasting a full URL works; it is cleaned up to the domain, without `www.`.
 - **Save** regroups all open tabs right away.
 - **Change a group's color in the tab bar** and the settings follow, so the color stays the same in every window.
-- **Left alone**: pinned tabs and tabs that don't match any group.
+- **Left alone**: pinned tabs and tabs that don't match any group. Tabs in a group that isn't in your settings stay there too, whether you made it or another tool did (an AI assistant, for example). A tab you ungroup stays loose until it loads another page on a listed domain, you save changed domains, or the browser restarts.
 - **Groups are found by name, per window.** Close or ungroup one and it comes back the next time a matching tab loads a page. Rename a group in the settings, not in the tab bar, or a new one with the old name appears.
 
 ## Screenshots
@@ -57,10 +57,19 @@ options.html    the settings page (markup and styles)
 options.js      draws the groups, reads them back and saves them
 icons/          logo.svg is the logo; icon-16/32/48/128.png are exported from it for the toolbar
 store/          Chrome Web Store graphics and the README badge (not in the zip); texts in STORE.md, privacy policy in PRIVACY.md
+test/           node --test test/*.test.js
 LICENSE         source-available, all rights reserved; contributions through pull requests
 ```
 
-How it fits together: the settings page only writes the groups to storage. The background worker listens to `chrome.storage.onChanged` and regroups every open tab, and to `chrome.tabs.onUpdated` for each new page. Grouping runs one tab at a time, so two tabs loading together never create the same group twice.
+How it fits together: the settings page only writes the groups to storage. The background worker listens to that and re-sorts the open tabs, and to `chrome.tabs.onUpdated` for each new page. When a tab group itself changes it only syncs the color and merges groups with the same name in one window; it never re-sorts tabs then, so renaming or ungrouping by hand is respected. Everything runs one task at a time, so two tabs loading together never create the same group twice.
+
+## Tests
+
+```bash
+node --test test/*.test.js
+```
+
+No packages needed. They run the background worker against a small fake of the browser's tab, group and storage APIs.
 
 ## License
 
