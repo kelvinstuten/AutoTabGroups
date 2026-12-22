@@ -50,7 +50,7 @@ It asks to read your tabs: it needs the URL of each tab to match it against your
 ## Code
 
 ```
-manifest.json   permissions: tabs, tabGroups, storage
+manifest.json   permissions: tabs, tabGroups, storage; its security policy blocks all network requests
 background.js   the service worker: listens for tab changes and moves tabs into their group
 rules.js        shared logic: reading the groups from storage, cleaning up domains, matching a URL
 options.html    the settings page (markup and styles)
